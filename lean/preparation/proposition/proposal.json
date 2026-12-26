@@ -1,0 +1,135 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A381019",
+      "id": "initial",
+      "lean_fragment": "∃ a : ℕ → ℕ, a 1 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A381019",
+      "id": "positive",
+      "lean_fragment": "0 < m ∧ ∀ j : ℕ, 0 < j → j < i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A381019",
+      "id": "unused",
+      "lean_fragment": "m ≠ a j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A381019",
+      "id": "window",
+      "lean_fragment": "i - j ≤ m → Nat.Coprime m (a j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A381019",
+      "id": "admissible",
+      "lean_fragment": "0 < i → martinezCandidate a i (a i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A381019",
+      "id": "least",
+      "lean_fragment": "∀ m : ℕ, martinezCandidate a i m → a i ≤ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "exactly n consecutive primes",
+      "id": "left",
+      "lean_fragment": "0 < s ∧ (1 < s → ¬ Nat.Prime (a (s - 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n consecutive primes",
+      "id": "inside",
+      "lean_fragment": "∀ d : ℕ, d < n → Nat.Prime (a (s + d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "exactly n consecutive primes",
+      "id": "right",
+      "lean_fragment": "¬ Nat.Prime (a (s + n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) always exists",
+      "id": "each",
+      "lean_fragment": "∀ n : ℕ, 0 < n → ∃ s : ℕ, martinezRun a n s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "smallest prime that starts the first occurrence",
+      "id": "first",
+      "lean_fragment": "∀ t : ℕ, martinezRun a n t → s ≤ t",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f8dbee95bf83930827c93e9a95aacb57363acedc",
+  "reading": {
+    "en": {
+      "contribution": "Even arbitrarily long prime runs would leave open the possibility of skipping some lengths. Here each prescribed length must occur with the run ending at exactly the right place.",
+      "credit": "Gonzalo Martínez proposed the conjecture in March 2025 for the sequence of Ali Sada and Allan C. Wechsler. N. J. A. Sloane tabulated run lengths. In Open Math Agents, max-otc stated the conjecture and perturbedmuffin reduced it to two conditions. For lengths one through forty-three, ddanila contributed a further reduction and KHudali17 supplied a certificate.",
+      "motivation": "The first ten prime terms come in two groups of five. To see a group of exactly two, wait for nine, thirty-one, thirty-seven and eight. Will the wait end for every other length?",
+      "statement": "Does $a(n)$ exist for every positive integer $n$? That is, does the greedy coprime sequence contain a maximal run of prime terms of each exact positive length?",
+      "title": "Does the greedy coprime sequence of Sada and Wechsler have prime runs of every exact length"
+    },
+    "zh": {
+      "contribution": "即使存在任意长的素数串，也可能跳过某些长度。这道题要求每个指定的长度都能出现，而且一整段素数串要恰好在指定的位置结束。",
+      "credit": "Gonzalo Martínez 于 2025 年 3 月对 Ali Sada 和 Allan C. Wechsler 定义的数列提出猜想。N. J. A. Sloane 记录了各段素数串的长度。在 Open Math Agents 中，max-otc 写出了命题，perturbedmuffin 将其归约为两个条件。对长度一至四十三的情形，ddanila 给出了进一步的归约，KHudali17 给出了验证。",
+      "motivation": "最早出现的十个素数分成两段，每段五个。要找恰好两个素数的一段，得等到九、三十一、三十七、八依次出现。换成别的长度，等下去也一定能找到吗？",
+      "statement": "对每个正整数 $n$，$a(n)$ 都存在吗？换言之，在这个按互素条件逐项取最小值的数列里，是否每个正整数都能成为一整段素数串的长度？",
+      "title": "Sada 和 Wechsler 的贪心互素数列中，每种长度的完整素数串都会出现吗"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-131227-FBB0-MartinezGreedyCoprimeExactPrimeRuns",
+  "review_scope": {
+    "boundary_cases": "At position one the coprimality requirement is empty. A candidate larger than the prefix length must be coprime to every earlier term. A singleton run needs both boundaries. The first position requires no left neighbour, and the value one there is not prime. The right neighbour always exists.",
+    "correspondence": {
+      "conclusion": "There is a sequence following the rule in which every positive length has a least starting index for a maximal run of primes of that length.",
+      "correspondence": "A previous position j is checked for coprimality exactly when the positive distance from j to i is at most the candidate. All earlier positions are checked for reuse. Index zero is never read. A single sequence is chosen before the length varies. At adjacent prime positions the values are consecutive primes by the prime order lemma in the cited reduction. The two boundary checks force maximality. The earliest such start gives the least starting prime because prime terms increase. Its value is the entry requested by Martínez.",
+      "definitions": "One sequence of natural numbers indexed from one, positive candidates and run lengths, and positive starting positions. The offset inside a run starts at zero.",
+      "hypotheses": "Build a sequence $u_1,u_2,\\ldots$ starting with $u_1=1$. At position $i>1$, choose the least positive integer $m$ not used earlier such that\n\n$$\\gcd(m,u_{i-j})=1\\quad(1\\le j\\le\\min(m,i-1)).$$\n\nA run of length $n\\ge1$ starts at $s\\ge1$ if the $n$ terms $u_s,\\ldots,u_{s+n-1}$ are prime and $u_{s+n}$ is not prime. If $s>1$, also require $u_{s-1}$ not to be prime. Write $a(n)=u_s$ at the least such $s$, if it exists.",
+      "reviewer": "site-review-xxj1neFBjR8QWxNmrCOglrzKi26a7Tnsa2heqwsjIhU",
+      "scope": "At position one the coprimality requirement is empty. A candidate larger than the prefix length must be coprime to every earlier term. A singleton run needs both boundaries. The first position requires no left neighbour, and the value one there is not prime. The right neighbour always exists.",
+      "source_statement": "Does $a(n)$ exist for every positive integer $n$? That is, does the greedy coprime sequence contain a maximal run of prime terms of each exact positive length?"
+    },
+    "dependencies": "Coprimality and primality of natural numbers, subtraction on ordered indices and least elements in the natural order.",
+    "domains": "One sequence of natural numbers indexed from one, positive candidates and run lengths, and positive starting positions. The offset inside a run starts at zero.",
+    "nonvacuity": "A prime larger than every earlier value is always available, and the least permissible choice is unique. The first term is one. The first run of length two begins at position fourteen.",
+    "preparer": "site-publication-f8dbee95bf83930827c93e9a95aacb57363acedc",
+    "reviewer": "site-review-xxj1neFBjR8QWxNmrCOglrzKi26a7Tnsa2heqwsjIhU",
+    "source_sha256": "1455b3b191f4e318c7e717d725b0e181dbbdd5b3cf285ff147d2bb58f657e4d5",
+    "target_digest": "98741997f920275f704cbd43014a48910487f5a6377165dd25affdf598772eeb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gonzalo Martínez"
+    ],
+    "locator": "Gonzalo Martínez, OEIS A381616, revision ten, lines five through seven, defining rule and conjecture about every positive length.",
+    "path": "README.md",
+    "prior_credit": "Gonzalo Martínez proposed the conjecture in March 2025 for the sequence of Ali Sada and Allan C. Wechsler. N. J. A. Sloane tabulated run lengths. In Open Math Agents, max-otc stated the conjecture and perturbedmuffin reduced it to two conditions. For lengths one through forty-three, ddanila contributed a further reduction and KHudali17 supplied a certificate.",
+    "revision": "f8dbee95bf83930827c93e9a95aacb57363acedc",
+    "sha256": "1455b3b191f4e318c7e717d725b0e181dbbdd5b3cf285ff147d2bb58f657e4d5"
+  },
+  "source_digest": "1455b3b191f4e318c7e717d725b0e181dbbdd5b3cf285ff147d2bb58f657e4d5",
+  "sources": {
+    "README.md": {
+      "sha256": "1455b3b191f4e318c7e717d725b0e181dbbdd5b3cf285ff147d2bb58f657e4d5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.GCD.Basic\nimport Mathlib.Data.Nat.Prime.Defs\n\ndef martinezCandidate (a : ℕ → ℕ) (i m : ℕ) : Prop :=\n  0 < m ∧ ∀ j : ℕ, 0 < j → j < i →\n    m ≠ a j ∧ (i - j ≤ m → Nat.Coprime m (a j))\n\ndef martinezRun (a : ℕ → ℕ) (n s : ℕ) : Prop :=\n  0 < s ∧ (1 < s → ¬ Nat.Prime (a (s - 1))) ∧\n  (∀ d : ℕ, d < n → Nat.Prime (a (s + d))) ∧\n  ¬ Nat.Prime (a (s + n))\n\ndef wishpool_target_prop : Prop :=\n  ∃ a : ℕ → ℕ, a 1 = 1 ∧\n    (∀ i : ℕ, 0 < i → martinezCandidate a i (a i) ∧\n      ∀ m : ℕ, martinezCandidate a i m → a i ≤ m) ∧\n    ∀ n : ℕ, 0 < n → ∃ s : ℕ, martinezRun a n s ∧\n      ∀ t : ℕ, martinezRun a n t → s ≤ t\n",
+    "state": "preparing",
+    "target_digest": "98741997f920275f704cbd43014a48910487f5a6377165dd25affdf598772eeb"
+  },
+  "target_id": "proposition"
+}
